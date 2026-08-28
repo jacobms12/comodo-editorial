@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Familjen+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin:0; padding:0; overflow-x:clip; background:#F7EFE2; }
+  * { box-sizing:border-box; }
+  img { display:block; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { color:inherit; }
+  a:focus-visible, button:focus-visible { outline:2px solid #EE5B4C; outline-offset:5px; }
+  ::selection { background:#EE5B4C; color:#F7EFE2; }
+  @keyframes marq { from { transform:translate3d(0,0,0); } to { transform:translate3d(-50%,0,0); } }
+  @keyframes riseIn { from { opacity:0; transform:translate3d(0,16%,0); } to { opacity:1; transform:translate3d(0,0,0); } }
+  @keyframes floatIn { from { opacity:0; transform:translate3d(0,7%,0) scale(1.05); } to { opacity:1; transform:translate3d(0,0,0) scale(1); } }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; } }
+</style>
+</helmet>
+
+<div style="background:#F7EFE2; color:#14100E; font-family:'Familjen Grotesk', Helvetica, sans-serif; position:relative;">
+
+  <div data-grid="1" style="position:fixed; inset:0; z-index:900; pointer-events:none; opacity:0; display:grid; grid-template-columns:repeat(12,1fr); padding:0 28px; gap:20px;">
+    <div style="border-left:1px solid rgba(238,91,76,.45); border-right:1px solid rgba(238,91,76,.45);"></div><div style="border-left:1px solid rgba(238,91,76,.45); border-right:1px solid rgba(238,91,76,.45);"></div><div style="border-left:1px solid rgba(238,91,76,.45); border-right:1px solid rgba(238,91,76,.45);"></div><div style="border-left:1px solid rgba(238,91,76,.45); border-right:1px solid rgba(238,91,76,.45);"></div><div style="border-left:1px solid rgba(238,91,76,.45); border-right:1px solid rgba(238,91,76,.45);"></div><div style="border-left:1px solid rgba(238,91,76,.45); border-right:1px solid rgba(238,91,76,.45);"></div><div style="border-left:1px solid rgba(238,91,76,.45); border-right:1px solid rgba(238,91,76,.45);"></div><div style="border-left:1px solid rgba(238,91,76,.45); border-right:1px solid rgba(238,91,76,.45);"></div><div style="border-left:1px solid rgba(238,91,76,.45); border-right:1px solid rgba(238,91,76,.45);"></div><div style="border-left:1px solid rgba(238,91,76,.45); border-right:1px solid rgba(238,91,76,.45);"></div><div style="border-left:1px solid rgba(238,91,76,.45); border-right:1px solid rgba(238,91,76,.45);"></div><div style="border-left:1px solid rgba(238,91,76,.45); border-right:1px solid rgba(238,91,76,.45);"></div>
+  </div>
+
+  <nav data-nav="1" aria-label="Principal" style="position:fixed; top:0; left:0; right:0; z-index:800; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:20px 28px; color:#14100E; font-family:'Space Mono', monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;">
+    <a href="#hero" data-home="1" style="display:inline-flex; align-items:baseline; gap:8px; font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:19px; letter-spacing:-.01em; text-transform:none; transition:transform .5s cubic-bezier(.16,.84,.3,1);">CÓMODO<span data-home-mark="1" style="display:inline-block; font-family:'Space Mono', monospace; font-size:10px; letter-spacing:.16em; text-transform:uppercase; opacity:0; transform:translateX(-6px); transition:opacity .4s ease, transform .5s cubic-bezier(.16,.84,.3,1);">↑ inicio</span></a>
+    <div data-navlinks="1" style="position:relative; display:flex; gap:28px; align-items:center; padding-bottom:6px;">
+      <a href="#carta" data-navlink="carta" style="display:inline-block; transition:letter-spacing .45s cubic-bezier(.16,.84,.3,1), opacity .35s ease; opacity:.62;">Carta</a>
+      <a href="#lugar" data-navlink="lugar" style="display:inline-block; transition:letter-spacing .45s cubic-bezier(.16,.84,.3,1), opacity .35s ease; opacity:.62;">Lugar</a>
+      <a href="#manos" data-navlink="manos" style="display:inline-block; transition:letter-spacing .45s cubic-bezier(.16,.84,.3,1), opacity .35s ease; opacity:.62;">Manos</a>
+      <a href="#visita" data-navlink="visita" style="display:inline-block; transition:letter-spacing .45s cubic-bezier(.16,.84,.3,1), opacity .35s ease; opacity:.62;">Visítanos</a>
+      <span data-underline="1" aria-hidden="true" style="position:absolute; left:0; bottom:0; height:1px; width:0; background:currentColor; transform:translateX(0); transition:transform .6s cubic-bezier(.16,.84,.3,1), width .6s cubic-bezier(.16,.84,.3,1), opacity .4s ease; opacity:0;"></span>
+    </div>
+  </nav>
+
+  <section id="hero" data-screen-label="01 Hero" data-navcolor="#14100E" data-section="hero" style="position:sticky; top:0; z-index:1; height:100vh; min-height:640px; overflow:hidden; background:#F7EFE2;">
+    <div data-hero-eyebrow="1" style="position:absolute; top:82px; left:28px; font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase; line-height:1.9;">
+      CÓMODO<br />Café colombiano
+    </div>
+    <div data-hero-eyebrow="1" style="position:absolute; top:82px; right:28px; text-align:right; font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase; line-height:1.9; color:#EE5B4C;">
+      La pereza<br />es una técnica
+    </div>
+
+    <h1 data-hero-word="1" data-p="-0.2" data-pointer="0.22" style="margin:0; position:absolute; top:clamp(150px, 17vh, 250px); left:-1.2vw; z-index:2; font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:clamp(84px, 20vw, 320px); line-height:.8; letter-spacing:-.045em; color:#14100E; animation:riseIn 1.1s cubic-bezier(.16,.84,.3,1) both;">PONTE</h1>
+
+    <img src="img/iced-coffee.png" alt="Latte helado CÓMODO" data-p="0.26" data-rot="-3" data-scale="0.05" data-pointer="0.55" style="position:absolute; z-index:3; top:9vh; left:50%; height:82vh; width:auto; transform:rotate(-3deg); animation:floatIn 1.3s .12s cubic-bezier(.16,.84,.3,1) both;" />
+
+    <div data-hero-word="1" data-p="0.15" style="position:absolute; z-index:4; bottom:14vh; right:2vw; text-align:right; max-width:min(92vw, 900px);">
+      <div style="font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-style:italic; font-size:clamp(76px, 18vw, 300px); line-height:.78; letter-spacing:-.05em; color:#EE5B4C; animation:riseIn 1.2s .18s cubic-bezier(.16,.84,.3,1) both;">cómodo</div>
+      <p data-p="-0.13" style="margin:16px 0 0; margin-left:auto; max-width:26ch; font-size:16px; line-height:1.5; text-wrap:pretty;">Un café no se toma de paso.</p>
+    </div>
+
+    <img src="img/croissant.png" alt="Croissant" data-p="0.62" data-rot="-16" data-pointer="1" style="position:absolute; z-index:5; top:14vh; right:6vw; width:clamp(140px, 16vw, 290px); transform:rotate(-16deg);" />
+    <img src="img/cookie.png" alt="Galleta de chocolate" data-p="-0.44" data-rot="12" data-pointer="0.8" style="position:absolute; z-index:5; bottom:16vh; left:5vw; width:clamp(104px, 11.5vw, 200px); transform:rotate(12deg);" />
+
+    <div style="position:absolute; left:0; right:0; bottom:0; z-index:6; background:#EE5B4C; color:#14100E; border-top:1px solid #14100E; padding:11px 0; overflow:hidden;">
+      <div data-marq="1" style="display:flex; width:max-content; animation:marq 26s linear infinite; font-family:'Space Mono', monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase;">
+        <span style="white-space:nowrap;">Ponte cómodo&nbsp;&nbsp;·&nbsp;&nbsp;La pereza es una técnica&nbsp;&nbsp;·&nbsp;&nbsp;Todo lo bueno toma su tiempo&nbsp;&nbsp;·&nbsp;&nbsp;La carta corta&nbsp;&nbsp;·&nbsp;&nbsp;Ponte cómodo&nbsp;&nbsp;·&nbsp;&nbsp;La pereza es una técnica&nbsp;&nbsp;·&nbsp;&nbsp;Todo lo bueno toma su tiempo&nbsp;&nbsp;·&nbsp;&nbsp;La carta corta&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+        <span style="white-space:nowrap;">Ponte cómodo&nbsp;&nbsp;·&nbsp;&nbsp;La pereza es una técnica&nbsp;&nbsp;·&nbsp;&nbsp;Todo lo bueno toma su tiempo&nbsp;&nbsp;·&nbsp;&nbsp;La carta corta&nbsp;&nbsp;·&nbsp;&nbsp;Ponte cómodo&nbsp;&nbsp;·&nbsp;&nbsp;La pereza es una técnica&nbsp;&nbsp;·&nbsp;&nbsp;Todo lo bueno toma su tiempo&nbsp;&nbsp;·&nbsp;&nbsp;La carta corta&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="02 Manifiesto" data-navcolor="#F7EFE2" data-section="manifiesto" style="position:sticky; top:0; z-index:2; min-height:100vh; background:#16247C; color:#F7EFE2; overflow:hidden; display:grid; grid-template-columns:repeat(12,1fr); gap:20px; padding:16vh 28px 12vh; align-content:center;">
+    <div data-mani-label="1" style="grid-column:1 / span 2; font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; opacity:.7;">01 —<br />Manifiesto</div>
+    <h2 data-mani-title="1" style="margin:0; grid-column:3 / span 9; font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-size:clamp(46px, 7.6vw, 132px); line-height:.94; letter-spacing:-.035em;">LA PEREZA<br /><span style="font-style:italic; color:#E9A227;">es una técnica.</span></h2>
+    <div data-mani-body="1" style="grid-column:3 / span 4; margin-top:7vh; opacity:0; transform:translateY(30px); transition:opacity 1s cubic-bezier(.16,.84,.3,1), transform 1.2s cubic-bezier(.16,.84,.3,1);" data-reveal="1">
+      <p style="margin:0; font-size:18px; line-height:1.5; text-wrap:pretty;">No es no hacer nada. Es hacer una cosa sola, bien, sin mirar el reloj.</p>
+    </div>
+    <div data-mani-side="1" style="grid-column:9 / span 4; margin-top:7vh; align-self:end; opacity:0; transform:translateY(30px); transition:opacity 1s .12s cubic-bezier(.16,.84,.3,1), transform 1.2s .12s cubic-bezier(.16,.84,.3,1);" data-reveal="1">
+      <div style="font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; opacity:.75; border-top:1px solid rgba(247,239,226,.35); padding-top:14px;">Todo lo bueno<br />toma su tiempo</div>
+    </div>
+  </section>
+
+  <section id="carta" data-stack="1" data-section="carta" data-screen-label="03 La carta corta" style="position:relative; z-index:3; height:460vh;">
+    <div data-stack-inner="1" style="position:sticky; top:0; height:100vh; overflow:hidden;">
+
+      <div data-panel="1" data-section="carta" data-navcolor="#F7EFE2" style="position:absolute; inset:0; background:#16247C; color:#F7EFE2; overflow:hidden;">
+        <div data-txt="1" style="position:absolute; top:13vh; left:28px; font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase;">La carta corta — 01</div>
+        <div data-txt="1" data-panel-title="1" style="position:absolute; top:20vh; left:24px; font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:clamp(60px, 12.5vw, 210px); line-height:.84; letter-spacing:-.04em;">LATTE<br />HELADO</div>
+        <img data-panel-img="1" src="img/iced-coffee.png" alt="Latte helado" style="position:absolute; right:9vw; bottom:-4vh; height:86vh; width:auto;" />
+        <div data-txt="1" style="position:absolute; bottom:13vh; left:28px; max-width:24ch; font-size:17px; line-height:1.45; color:#E9A227;">Se derrite despacio. Igual que uno.</div>
+        <div data-txt="1" style="position:absolute; bottom:13vh; right:28px; font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase;">Frío</div>
+      </div>
+
+      <div data-panel="1" data-section="carta" data-navcolor="#14100E" style="position:absolute; inset:0; background:#EE5B4C; color:#14100E; overflow:hidden; transform:translate3d(0,100%,0);">
+        <div data-txt="1" style="position:absolute; top:13vh; right:28px; font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase;">02 — La carta corta</div>
+        <div data-txt="1" data-panel-title="1" style="position:absolute; top:22vh; right:24px; text-align:right; font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:clamp(56px, 11vw, 190px); line-height:.84; letter-spacing:-.04em;">CAPPU<br />CCINO</div>
+        <img data-panel-img="1" src="img/cappuccino.png" alt="Cappuccino" style="position:absolute; left:4vw; bottom:4vh; width:min(52vw, 58vh);" />
+        <div data-txt="1" style="position:absolute; bottom:13vh; right:28px; max-width:22ch; text-align:right; font-size:17px; line-height:1.45; color:#F7EFE2;">La espuma también espera.</div>
+        <div data-txt="1" style="position:absolute; top:13vh; left:28px; font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase;">Caliente</div>
+      </div>
+
+      <div data-panel="1" data-section="carta" data-navcolor="#14100E" style="position:absolute; inset:0; background:#E9A227; color:#14100E; overflow:hidden; transform:translate3d(0,100%,0);">
+        <div data-txt="1" style="position:absolute; top:13vh; left:28px; font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase;">La carta corta — 03</div>
+        <div data-txt="1" data-panel-title="1" style="position:absolute; bottom:14vh; left:24px; font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:clamp(58px, 12vw, 200px); line-height:.82; letter-spacing:-.04em;">CROI<br />SSANT</div>
+        <img data-panel-img="1" src="img/croissant.png" alt="Croissant" style="position:absolute; right:2vw; top:14vh; width:min(58vw, 74vh);" />
+        <div data-txt="1" style="position:absolute; top:13vh; right:28px; text-align:right; max-width:22ch; font-size:17px; line-height:1.45; color:#16247C;">Cruje mejor sentado.</div>
+        <div data-txt="1" style="position:absolute; bottom:14vh; right:28px; font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase;">Panadería</div>
+      </div>
+
+      <div data-panel="1" data-section="carta" data-navcolor="#F7EFE2" style="position:absolute; inset:0; background:#14100E; color:#F7EFE2; overflow:hidden; transform:translate3d(0,100%,0);">
+        <div data-txt="1" style="position:absolute; top:13vh; left:28px; font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase;">La carta corta — 04</div>
+        <div data-txt="1" data-panel-title="1" style="position:absolute; top:26vh; left:24px; font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:clamp(62px, 13vw, 220px); line-height:.82; letter-spacing:-.045em;">GALLETA</div>
+        <div data-txt="1" data-panel-sub="1" style="position:absolute; top:calc(26vh + clamp(62px, 13vw, 220px) * .8); left:24px; font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-style:italic; font-size:clamp(36px, 7vw, 120px); line-height:.9; letter-spacing:-.04em; color:#EE5B4C;">de chocolate</div>
+        <img data-panel-img="1" src="img/cookie.png" alt="Galleta de chocolate" style="position:absolute; right:6vw; top:16vh; width:min(46vw, 60vh);" />
+        <div data-txt="1" style="position:absolute; bottom:13vh; right:28px; max-width:22ch; text-align:right; font-size:17px; line-height:1.45; color:#E9A227;">Una excusa perfectamente válida.</div>
+        <div data-txt="1" style="position:absolute; bottom:13vh; left:28px; font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase;">Dulce</div>
+      </div>
+
+      <div data-counter="1" aria-hidden="true" style="position:absolute; left:28px; bottom:5vh; z-index:9; font-family:'Space Mono', monospace; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:rgba(247,239,226,.55); transition:color .5s ease;">01 / 04</div>
+    </div>
+  </section>
+
+  <section id="lugar" data-screen-label="04 El lugar" data-navcolor="#F7EFE2" data-section="lugar" data-zoom="1" style="position:sticky; top:0; z-index:4; height:100vh; overflow:hidden; background:#14100E;">
+    <div style="position:absolute; inset:0; overflow:hidden;">
+      <img src="img/cafe-interior.png" alt="Interior del café CÓMODO" data-zoom-img="1" style="position:absolute; top:-10%; left:-5%; width:110%; height:120%; object-fit:cover; transform-origin:58% 62%;" />
+    </div>
+    <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(20,16,14,.5), rgba(20,16,14,0) 52%); pointer-events:none;"></div>
+    <div data-lugar-title="1" style="position:absolute; left:24px; bottom:9vh; color:#F7EFE2;">
+      <div style="font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; margin-bottom:12px;">02 — El lugar</div>
+      <h2 style="margin:0; font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:clamp(58px, 12vw, 200px); line-height:.84; letter-spacing:-.045em;">EL LUGAR</h2>
+    </div>
+    <p data-reveal="1" style="position:absolute; right:28px; bottom:11vh; max-width:20ch; margin:0; color:#F7EFE2; font-size:17px; line-height:1.5; text-align:right; text-wrap:pretty; opacity:0; transform:translateY(30px); transition:opacity 1s cubic-bezier(.16,.84,.3,1), transform 1.2s cubic-bezier(.16,.84,.3,1);">Quedarse aquí no es un problema.</p>
+  </section>
+
+  <section id="manos" data-screen-label="05 Las manos" data-navcolor="#14100E" data-section="manos" style="position:sticky; top:0; z-index:5; min-height:100vh; background:#F7EFE2; overflow:hidden; display:grid; grid-template-columns:repeat(12,1fr); gap:20px; align-items:center; padding:14vh 28px;">
+    <div data-manos-media="1" style="grid-column:1 / span 6; position:relative; overflow:hidden; height:78vh;">
+      <img src="img/barista.png" alt="Barista de CÓMODO preparando café" data-closer-img="1" style="position:absolute; top:-8%; left:0; width:100%; height:116%; object-fit:cover; transform-origin:50% 35%;" />
+    </div>
+    <div data-manos-text="1" style="grid-column:8 / span 5;">
+      <div style="font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#EE5B4C; margin-bottom:16px;">03 — El lugar → Las manos</div>
+      <h2 style="margin:0 0 28px; font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-size:clamp(40px, 6.2vw, 104px); line-height:.92; letter-spacing:-.035em;">LAS<br /><span style="font-style:italic; color:#16247C;">manos</span></h2>
+      <p data-reveal="1" style="margin:0; max-width:30ch; font-size:18px; line-height:1.5; text-wrap:pretty; opacity:0; transform:translateY(28px); transition:opacity 1.1s cubic-bezier(.16,.84,.3,1), transform 1.3s cubic-bezier(.16,.84,.3,1);">Alguien está esperando a que el agua pase. Ese es todo el secreto.</p>
+    </div>
+  </section>
+
+  <section id="visita" data-screen-label="06 Cierre" data-navcolor="#14100E" data-section="visita" style="position:relative; z-index:6; background:#F7EFE2; padding:22vh 28px 0; overflow:hidden;">
+    <div style="display:grid; grid-template-columns:repeat(12,1fr); gap:20px; align-items:end;">
+      <h2 data-close-title="1" style="margin:0; grid-column:1 / span 11; font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:clamp(48px, 9.2vw, 164px); line-height:.9; letter-spacing:-.045em;">
+        <span data-close-line="1" style="display:block; opacity:0; transform:translateY(0.16em);">TODO LO BUENO</span>
+        <span data-close-line="1" style="display:block; opacity:0; transform:translateY(0.16em);">TOMA <span style="font-style:italic; color:#EE5B4C;">su tiempo</span></span>
+      </h2>
+      <div data-close-mark="1" style="grid-column:12 / span 1; justify-self:end; padding-bottom:.5em; font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; writing-mode:vertical-rl; color:#EE5B4C;">04 — Cierre</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(12,1fr); gap:20px; margin-top:24vh; padding-bottom:14vh; align-items:end;">
+      <div data-reveal="1" style="grid-column:1 / span 4; opacity:0; transform:translateY(24px); transition:opacity 1.3s cubic-bezier(.16,.84,.3,1), transform 1.5s cubic-bezier(.16,.84,.3,1);">
+        <div style="font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#EE5B4C; border-top:1px solid #14100E; padding-top:14px; margin-bottom:20px;">Visítanos</div>
+        <p style="margin:0; max-width:24ch; font-size:18px; line-height:1.5;">Cuando puedas. Y quédate lo que quieras.</p>
+      </div>
+      <div data-reveal="1" style="grid-column:9 / span 4; justify-self:end; opacity:0; transform:translateY(24px); transition:opacity 1.3s .15s cubic-bezier(.16,.84,.3,1), transform 1.5s .15s cubic-bezier(.16,.84,.3,1);">
+        <a href="#hero" data-cta="1" style="position:relative; display:inline-flex; overflow:hidden; border:1px solid #14100E; padding:18px 30px; font-family:'Space Mono', monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase;">
+          <span data-cta-fill="1" aria-hidden="true" style="position:absolute; inset:0; background:#14100E; transform:translate3d(0,101%,0); transition:transform .6s cubic-bezier(.16,.84,.3,1);"></span>
+          <span data-cta-label="1" style="position:relative; display:inline-flex; gap:12px; transition:color .4s ease;">Ponte cómodo <span data-cta-arrow="1" style="display:inline-block; transition:transform .55s cubic-bezier(.16,.84,.3,1);">↗</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid #14100E; overflow:hidden; padding:16px 0; margin:0 -28px;">
+      <div data-marq="1" style="display:flex; width:max-content; animation:marq 46s linear infinite; font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:clamp(38px, 6.4vw, 104px); line-height:1.08; letter-spacing:-.035em; color:#14100E;">
+        <span style="white-space:nowrap;">CÓMODO&nbsp;&nbsp;·&nbsp;&nbsp;CAFÉ COLOMBIANO&nbsp;&nbsp;·&nbsp;&nbsp;CÓMODO&nbsp;&nbsp;·&nbsp;&nbsp;CAFÉ COLOMBIANO&nbsp;&nbsp;·&nbsp;&nbsp;CÓMODO&nbsp;&nbsp;·&nbsp;&nbsp;CAFÉ COLOMBIANO&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+        <span style="white-space:nowrap;">CÓMODO&nbsp;&nbsp;·&nbsp;&nbsp;CAFÉ COLOMBIANO&nbsp;&nbsp;·&nbsp;&nbsp;CÓMODO&nbsp;&nbsp;·&nbsp;&nbsp;CAFÉ COLOMBIANO&nbsp;&nbsp;·&nbsp;&nbsp;CÓMODO&nbsp;&nbsp;·&nbsp;&nbsp;CAFÉ COLOMBIANO&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:space-between; gap:20px; padding:18px 0 28px; font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:rgba(20,16,14,.6);">
+      <span>La pereza es una técnica</span>
+      <span>CÓMODO — Café colombiano</span>
+    </div>
+  </section>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;motionLevel&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;calmo&quot;,&quot;normal&quot;,&quot;expresivo&quot;],&quot;default&quot;:&quot;normal&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Movimiento&quot;},&quot;marqueeSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:12,&quot;max&quot;:60,&quot;step&quot;:2,&quot;default&quot;:26,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Movimiento&quot;},&quot;showGrid&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Retícula editorial&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    this.rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const q = (s) => Array.from(document.querySelectorAll(s));
+    this.q = q;
+    const lvlMap = { calmo: 0.55, normal: 1, expresivo: 1.6 };
+    this.lvl = this.rm ? 0 : (lvlMap[this.props.motionLevel] ?? 1);
+
+    this.panels = q('[data-panel]');
+    this.panelImgs = q('[data-panel-img]');
+    this.panelTxts = this.panels.map((p) => Array.from(p.querySelectorAll('[data-txt]')));
+    this.stack = document.querySelector('[data-stack]');
+    this.counter = document.querySelector('[data-counter]');
+    this.nav = document.querySelector('[data-nav]');
+    this.navSecs = q('[data-navcolor]');
+    this.links = q('[data-navlink]');
+    this.underline = document.querySelector('[data-underline]');
+    this.home = document.querySelector('[data-home]');
+    this.homeMark = document.querySelector('[data-home-mark]');
+    this.zoomImg = document.querySelector('[data-zoom-img]');
+    this.zoomSec = document.querySelector('[data-zoom]');
+    this.closerImg = document.querySelector('[data-closer-img]');
+    this.manosSec = document.querySelector('[data-section="manos"]');
+
+    const grid = document.querySelector('[data-grid]');
+    if (grid && this.props.showGrid) grid.style.opacity = '1';
+
+    const speed = this.props.marqueeSpeed ?? 26;
+    q('[data-marq]').forEach((el, i) => {
+      el.style.animationDuration = (i === 0 ? speed : speed * 1.8) + 's';
+      if (this.rm) el.style.animation = 'none';
+    });
+
+    this.setupNav();
+    this.setupCta();
+    this.setupPointer();
+
+    const rev = q('[data-reveal]');
+    if (this.rm) {
+      rev.forEach((el) => { el.style.opacity = '1'; el.style.transform = 'none'; });
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'none';
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+      rev.forEach((el) => io.observe(el));
+    }
+
+    this.closeLines = q('[data-close-line]');
+    if (this.rm) {
+      this.closeLines.forEach((l) => { l.style.opacity = '1'; l.style.transform = 'none'; });
+    } else {
+      const io2 = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          this.closeLines.forEach((l, i) => {
+            l.style.transition = 'opacity 1.5s ' + (i * 0.22) + 's cubic-bezier(.16,.84,.3,1), transform 1.8s ' + (i * 0.22) + 's cubic-bezier(.16,.84,.3,1)';
+            l.style.opacity = '1';
+            l.style.transform = 'none';
+          });
+          io2.disconnect();
+        });
+      }, { threshold: 0.3 });
+      if (this.closeLines[0]) io2.observe(this.closeLines[0]);
+    }
+
+    if (this.rm) this.flatten();
+    this.applyResponsive();
+    this.measure();
+
+    this.onScroll = () => {
+      if (this.queued) return;
+      this.queued = true;
+      requestAnimationFrame(() => { this.queued = false; this.frame(); });
+    };
+    this.onResize = () => { this.applyResponsive(); this.measure(); this.layoutUnderline(); this.frame(); };
+    addEventListener('scroll', this.onScroll, { passive: true });
+    addEventListener('resize', this.onResize);
+    this.frame();
+    setTimeout(() => { this.measure(); this.layoutUnderline(); this.frame(); }, 400);
+  }
+
+  componentWillUnmount() {
+    removeEventListener('scroll', this.onScroll);
+    removeEventListener('resize', this.onResize);
+    if (this.scrollRaf) cancelAnimationFrame(this.scrollRaf);
+  }
+
+  /* ---------- navigation ---------- */
+
+  setupNav() {
+    this.links.forEach((a) => {
+      a.addEventListener('mouseenter', () => {
+        a.style.letterSpacing = '.24em';
+        a.style.opacity = '1';
+        this.layoutUnderline(a);
+      });
+      a.addEventListener('mouseleave', () => {
+        a.style.letterSpacing = '.14em';
+        if (a.dataset.navlink !== this.active) a.style.opacity = '.62';
+        this.layoutUnderline();
+      });
+      a.addEventListener('focus', () => this.layoutUnderline(a));
+      a.addEventListener('blur', () => this.layoutUnderline());
+      a.addEventListener('click', (e) => {
+        const t = document.getElementById(a.getAttribute('href').slice(1));
+        if (!t) return;
+        e.preventDefault();
+        this.smoothTo(this.docTop(t) + 2);
+      });
+    });
+    if (this.home) {
+      this.home.addEventListener('mouseenter', () => {
+        if (this.homeMark && scrollY > innerHeight * 0.6) {
+          this.homeMark.style.opacity = '1';
+          this.homeMark.style.transform = 'translateX(0)';
+        }
+      });
+      this.home.addEventListener('mouseleave', () => {
+        if (this.homeMark) {
+          this.homeMark.style.opacity = '0';
+          this.homeMark.style.transform = 'translateX(-6px)';
+        }
+      });
+      this.home.addEventListener('click', (e) => { e.preventDefault(); this.smoothTo(0); });
+    }
+  }
+
+  layoutUnderline(target) {
+    if (!this.underline) return;
+    const el = target || this.links.find((l) => l.dataset.navlink === this.active);
+    if (!el) { this.underline.style.opacity = '0'; this.underline.style.width = '0px'; return; }
+    this.underline.style.opacity = '1';
+    this.underline.style.width = el.offsetWidth + 'px';
+    this.underline.style.transform = 'translateX(' + el.offsetLeft + 'px)';
+  }
+
+  docTop(el) {
+    // sticky/pinned sections report top:0 while pinned — walk the offset chain instead
+    let y = 0;
+    let node = el;
+    while (node) { y += node.offsetTop || 0; node = node.offsetParent; }
+    return y;
+  }
+
+  cancelScroll() {
+    if (this.scrollRaf) { cancelAnimationFrame(this.scrollRaf); this.scrollRaf = null; }
+  }
+
+  smoothTo(y) {
+    if (this.rm) { scrollTo(0, y); return; }
+    const start = scrollY;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const end = Math.max(0, Math.min(max, y));
+    const dist = end - start;
+    if (Math.abs(dist) < 2) return;
+    const dur = Math.min(2100, 700 + Math.abs(dist) * 0.16);
+    const t0 = performance.now();
+    this.cancelScroll();
+    // only a deliberate gesture cancels — trackpad momentum from the previous
+    // scroll must not kill a nav jump the moment it starts
+    const onWheel = (ev) => {
+      if (performance.now() - t0 < 420) return;
+      if (Math.abs(ev.deltaY) < 6) return;
+      bail();
+    };
+    const bail = () => { this.cancelScroll(); detach(); };
+    const detach = () => {
+      removeEventListener('wheel', onWheel);
+      removeEventListener('touchstart', bail);
+      removeEventListener('keydown', bail);
+    };
+    addEventListener('wheel', onWheel, { passive: true });
+    addEventListener('touchstart', bail, { passive: true, once: true });
+    addEventListener('keydown', bail, { once: true });
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 4);
+      scrollTo(0, Math.round(start + dist * e));
+      if (p < 1) this.scrollRaf = requestAnimationFrame(step);
+      else { this.scrollRaf = null; detach(); }
+    };
+    this.scrollRaf = requestAnimationFrame(step);
+  }
+
+  setupCta() {
+    const cta = document.querySelector('[data-cta]');
+    if (!cta) return;
+    const fill = cta.querySelector('[data-cta-fill]');
+    const label = cta.querySelector('[data-cta-label]');
+    const arrow = cta.querySelector('[data-cta-arrow]');
+    const on = () => {
+      fill.style.transform = 'translate3d(0,0,0)';
+      label.style.color = '#F7EFE2';
+      arrow.style.transform = 'translate3d(4px,-4px,0)';
+    };
+    const off = () => {
+      fill.style.transform = 'translate3d(0,101%,0)';
+      label.style.color = '#14100E';
+      arrow.style.transform = 'none';
+    };
+    cta.addEventListener('mouseenter', on);
+    cta.addEventListener('focus', on);
+    cta.addEventListener('mouseleave', off);
+    cta.addEventListener('blur', off);
+    cta.addEventListener('click', (e) => { e.preventDefault(); this.smoothTo(0); });
+  }
+
+  /* ---------- layout ---------- */
+
+  applyResponsive() {
+    const w = innerWidth;
+    const narrow = w < 860;
+    if (narrow === this.narrow) return;
+    this.narrow = narrow;
+    const set = (sel, styles) => this.q(sel).forEach((el) => Object.assign(el.style, styles));
+
+    if (narrow) {
+      set('[data-mani-title]', { gridColumn: '1 / span 12', fontSize: 'clamp(40px, 13vw, 90px)' });
+      set('[data-mani-label]', { gridColumn: '1 / span 12', marginBottom: '4vh' });
+      set('[data-mani-body]', { gridColumn: '1 / span 12', marginTop: '5vh' });
+      set('[data-mani-side]', { gridColumn: '1 / span 12', marginTop: '4vh' });
+      set('[data-manos-media]', { gridColumn: '1 / span 12', height: '58vh' });
+      set('[data-manos-text]', { gridColumn: '1 / span 12', marginTop: '5vh' });
+      set('[data-section="manos"]', { alignContent: 'center', paddingTop: '16vh', paddingBottom: '10vh' });
+      set('[data-close-title]', { gridColumn: '1 / span 12' });
+      set('[data-close-cup]', { gridColumn: '8 / span 5', marginTop: '-14vh', position: 'relative', zIndex: '2' });
+      set('[data-panel-title]', { maxWidth: '92vw' });
+      set('[data-hero-eyebrow]', { fontSize: '10px' });
+    } else {
+      set('[data-mani-title]', { gridColumn: '3 / span 9', fontSize: '' });
+      set('[data-mani-label]', { gridColumn: '1 / span 2', marginBottom: '' });
+      set('[data-mani-body]', { gridColumn: '3 / span 4', marginTop: '7vh' });
+      set('[data-mani-side]', { gridColumn: '9 / span 4', marginTop: '7vh' });
+      set('[data-manos-media]', { gridColumn: '1 / span 6', height: '78vh' });
+      set('[data-manos-text]', { gridColumn: '8 / span 5', marginTop: '' });
+      set('[data-section="manos"]', { alignContent: '', paddingTop: '14vh', paddingBottom: '14vh' });
+      set('[data-close-title]', { gridColumn: '1 / span 10' });
+      set('[data-close-cup]', { gridColumn: '11 / span 2', marginTop: '', position: '', zIndex: '' });
+      set('[data-panel-title]', { maxWidth: '' });
+      set('[data-hero-eyebrow]', { fontSize: '11px' });
+    }
+  }
+
+  measure() {
+    this.par = this.q('[data-p]').map((el) => {
+      el.style.transform = '';
+      const r = el.getBoundingClientRect();
+      return {
+        el,
+        base: r.top + scrollY + r.height / 2,
+        sp: parseFloat(el.dataset.p) || 0,
+        rot: parseFloat(el.dataset.rot || '0'),
+        sc: parseFloat(el.dataset.scale || '0'),
+        pt: parseFloat(el.dataset.pointer || '0')
+      };
+    });
+  }
+
+  setupPointer() {
+    const hero = document.getElementById('hero');
+    if (!hero || this.rm) return;
+    if (matchMedia('(hover: none)').matches) return;
+    this.px = 0; this.py = 0;
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      this.px = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      this.py = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      if (!this.pQueued) {
+        this.pQueued = true;
+        requestAnimationFrame(() => { this.pQueued = false; this.frame(); });
+      }
+    });
+    hero.addEventListener('pointerleave', () => { this.px = 0; this.py = 0; this.frame(); });
+  }
+
+  flatten() {
+    const s = this.stack;
+    if (!s) return;
+    s.style.height = 'auto';
+    const inner = s.querySelector('[data-stack-inner]');
+    inner.style.position = 'static';
+    inner.style.height = 'auto';
+    inner.style.overflow = 'visible';
+    this.panels.forEach((p) => {
+      p.style.position = 'relative';
+      p.style.inset = 'auto';
+      p.style.height = '100vh';
+      p.style.transform = 'none';
+    });
+    this.panelTxts.flat().forEach((t) => { t.style.opacity = '1'; t.style.transform = 'none'; });
+  }
+
+  /* ---------- scroll frame ---------- */
+
+  frame() {
+    const vh = innerHeight;
+    const docMax = Math.max(1, document.documentElement.scrollHeight - vh);
+    const page = Math.min(1, Math.max(0, scrollY / docMax));
+    // motion arc: energetic at the top, calm at the bottom
+    const energy = this.lvl * (1 - 0.68 * page);
+
+    if (!this.rm) {
+      this.par.forEach((o) => {
+        const c = (o.base - scrollY - vh / 2) / vh;
+        const y = -c * o.sp * 130 * energy;
+        const px = o.pt ? (this.px || 0) * o.pt * 16 : 0;
+        const py = o.pt ? (this.py || 0) * o.pt * 10 : 0;
+        const sc = o.sc ? 1 + Math.max(-1, Math.min(1, -c)) * o.sc * energy : 1;
+        o.el.style.transform = 'translate3d(' + px.toFixed(2) + 'px,' + (y + py).toFixed(2) + 'px,0) rotate(' + (o.rot + c * o.sp * 3.4 * energy + px * 0.06).toFixed(2) + 'deg)' + (o.sc ? ' scale(' + sc.toFixed(4) + ')' : '');
+      });
+
+      if (this.stack) {
+        const r = this.stack.getBoundingClientRect();
+        const span = Math.max(1, r.height - vh);
+        const prog = Math.min(1, Math.max(0, -r.top / span));
+        const n = this.panels.length;
+        const seg = prog * (n - 1);
+        const m = this.lvl * (1 - 0.28 * prog);
+        let active = 0;
+        this.panels.forEach((p, i) => {
+          // overlapping thresholds: the next colour starts climbing before the previous settles
+          const raw = i === 0 ? 1 : Math.min(1, Math.max(0, (seg - (i - 1) * 0.9) / 0.86));
+          const k = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+          if (i > 0) p.style.transform = 'translate3d(0,' + ((1 - k) * 100).toFixed(2) + '%,0)';
+          if (raw > 0.5) active = i;
+
+          const gp = seg - i;           // continuous, negative before / positive after
+          const lag = i === 0 ? 0 : (1 - k) * 26;
+          const img = this.panelImgs[i];
+          if (img) {
+            let t;
+            if (i === 0) {
+              t = 'translate3d(' + (gp * 1.8 * m).toFixed(2) + '%,' + (lag - gp * 4.5 * m).toFixed(2) + '%,0) rotate(' + (-2 + gp * 4.5 * m).toFixed(2) + 'deg) scale(' + (0.97 + 0.05 * k).toFixed(3) + ')';
+            } else if (i === 1) {
+              t = 'translate3d(' + ((1 - k) * -10 + gp * 1.6 * m).toFixed(2) + '%,' + (lag - gp * 2.4 * m).toFixed(2) + '%,0) rotate(' + ((1 - k) * -8 + gp * 1.2 * m).toFixed(2) + 'deg) scale(' + (0.95 + 0.05 * k).toFixed(3) + ')';
+            } else if (i === 2) {
+              t = 'translate3d(' + ((1 - k) * 28 - gp * 3.2 * m).toFixed(2) + '%,' + (lag * 0.5).toFixed(2) + '%,0) rotate(' + (-8 + k * 8 + gp * 2.2 * m).toFixed(2) + 'deg) scale(' + (0.96 + 0.04 * k).toFixed(3) + ')';
+            } else {
+              t = 'translate3d(' + (gp * -1.6 * m).toFixed(2) + '%,' + (lag * 0.7 - gp * 3 * m).toFixed(2) + '%,0) rotate(' + ((1 - k) * -12 + gp * 11 * m).toFixed(2) + 'deg) scale(' + (0.84 + 0.16 * k).toFixed(3) + ')';
+            }
+            img.style.transform = t;
+          }
+          const txts = this.panelTxts[i] || [];
+          txts.forEach((t, j) => {
+            const kt = Math.min(1, Math.max(0, (k - 0.1 - j * 0.055) / 0.7));
+            const e = 1 - Math.pow(1 - kt, 3);
+            const big = t.hasAttribute('data-panel-title') || t.hasAttribute('data-panel-sub');
+            const drift = big ? gp * -18 * m : gp * -6 * m;
+            t.style.opacity = e.toFixed(3);
+            t.style.transform = 'translate3d(0,' + ((1 - e) * 34 + drift).toFixed(2) + 'px,0)';
+          });
+        });
+        if (this.counter) {
+          this.counter.textContent = '0' + (active + 1) + ' / 04';
+          this.counter.style.color = active === 1 || active === 2 ? 'rgba(20,16,14,.6)' : 'rgba(247,239,226,.55)';
+        }
+      }
+
+      // EL LUGAR: pinned slow zoom that keeps pushing inward
+      if (this.zoomSec && this.zoomImg) {
+        const r = this.zoomSec.getBoundingClientRect();
+        const p = Math.min(1.4, Math.max(0, (vh - r.top) / (vh * 2)));
+        // camera pushes in and pans slightly toward the counter
+        this.zoomImg.style.transform = 'scale(' + (1.02 + p * 0.13 * this.lvl).toFixed(4) + ') translate3d(' + (-p * 1.6 * this.lvl).toFixed(2) + '%,' + (-p * 0.9 * this.lvl).toFixed(2) + '%,0)';
+      }
+      // LAS MANOS: continues the same push — starts closer, settles
+      if (this.manosSec && this.closerImg) {
+        const r = this.manosSec.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 1.35)));
+        const e = 1 - Math.pow(1 - p, 3);
+        // the same push continues: arrives cropped-in and off-centre, then settles
+        const s = 1.18 - 0.18 * e * this.lvl;
+        this.closerImg.style.transform = 'scale(' + s.toFixed(4) + ') translate3d(' + ((1 - e) * -2.4 * this.lvl).toFixed(2) + '%,' + ((1 - e) * 3.4 * this.lvl).toFixed(2) + '%,0)';
+      }
+    }
+
+    // adaptive nav colour + active section
+    let col = '#14100E';
+    let act = null;
+    this.navSecs.forEach((sc) => {
+      const r = sc.getBoundingClientRect();
+      if (r.top <= 60 && r.bottom > 60) {
+        col = sc.dataset.navcolor;
+        const host = sc.dataset.section ? sc : sc.closest('[data-section]');
+        if (host) act = host.dataset.section;
+      }
+    });
+    if (this.nav) this.nav.style.color = col;
+    if (this.home) this.home.style.transform = scrollY > vh * 0.6 ? 'translateY(0)' : 'translateY(0)';
+    if (act !== this.active) {
+      this.active = act;
+      this.links.forEach((l) => { l.style.opacity = l.dataset.navlink === act ? '1' : '.62'; });
+      this.layoutUnderline();
+    }
+  }
+}
+
+</script>
+</body>
+</html>
