@@ -74,6 +74,8 @@ body {
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 p, h1, h2, h3, figure { margin: 0; }
+p { text-wrap: pretty; }
+.plato__texto, .lugar__texto p, .cierre__texto, .portada__bajada { text-wrap: balance; }
 em { font-style: italic; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
