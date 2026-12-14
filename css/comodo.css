@@ -371,24 +371,10 @@ button { font: inherit; color: inherit; }
   border-radius: 2px;
   background: currentColor;
 }
-.franja[data-pausada] .franja__pista { animation-play-state: paused; }
 @keyframes franja { to { transform: translate3d(-50%, 0, 0); } }
-
-.franja__pausa {
-  flex: none;
-  min-width: 96px;
-  padding: 0 18px;
-  border: 0;
-  border-left: 1.5px solid var(--tinta);
-  background: var(--tostion);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease;
-}
-.franja__pausa:focus-visible { outline-offset: -6px; }
+/* sin botón: la franja se detiene al pasar el puntero por encima */
 @media (hover: hover) and (pointer: fine) {
-  .franja__pausa:hover { background: var(--tinta); color: var(--tostion); }
+  .franja:hover .franja__pista { animation-play-state: paused; }
 }
 
 /* Entrada: el vaso sube y las palabras se separan para hacerle sitio */
@@ -830,7 +816,6 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .portada { position: relative; }
   .franja__pista { animation: none; }
-  .franja__pausa { display: none; }
   .entra--vaso { animation: aparece 400ms ease both; }
   .nav__lista { transform: none !important; }
 }

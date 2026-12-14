@@ -68,17 +68,6 @@
   $$('a', lista).forEach((a) => a.addEventListener('click', () => cerrarMenu(false)));
   mqMovil.addEventListener('change', () => cerrarMenu(false));
 
-  /* ---------- Franja ---------- */
-
-  const franja = $('.franja');
-  const pausa = $('.franja__pausa');
-  pausa.addEventListener('click', () => {
-    const pausada = franja.hasAttribute('data-pausada');
-    franja.toggleAttribute('data-pausada', !pausada);
-    pausa.setAttribute('aria-pressed', String(!pausada));
-    pausa.textContent = pausada ? 'Pausar' : 'Reanudar';
-  });
-
   /* ---------- Medidas (solo al cargar y al redimensionar) ---------- */
 
   let vh = innerHeight;

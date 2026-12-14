@@ -8,7 +8,7 @@ Web editorial para una cafetería colombiana imaginaria. La idea es una frase: *
 
 ## Recorrido
 
-- **Portada.** PONTE, cómodo y el vaso con el logo. La franja se puede pausar.
+- **Portada.** PONTE, cómodo y el vaso con el logo. La franja se detiene al pasar el puntero.
 - **Manifiesto.** “La pereza es una técnica”, en gran formato y sin movimiento.
 - **La carta.** Latte helado, Cappuccino, Croissant y Galleta. Cada uno tiene su cartel, su color y un gesto propio. La línea de nombres lleva directamente a cada producto.
 - **El lugar y las manos.** Del interior del café al barista y el hilo de agua.
